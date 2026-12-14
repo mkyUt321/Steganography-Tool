@@ -1,41 +1,49 @@
 # Steganography-Tool
-This project is a Steganography Tool that allows users to create and extract files with steganography.
-And this project was created for self-learning.
+
+A Windows desktop tool that hides a file inside another file by concatenation, and detects and extracts embedded files by signature scanning.
+
+> **Purpose:** Created for self-learning, and intended for education and forensics practice.
+
+## Disclaimer
+Use only on files you own or have permission to handle. The author is not liable for any misuse.
+
+## Scope and limitations
+- This is a learning demo, not a covert-communication or evasion tool.
+- Hiding works by simply appending bytes, with no encryption or obfuscation. Anyone can find the hidden data by scanning for file signatures, which is exactly what this tool's extraction feature does.
+- Many viewers ignore trailing data, so the cover file still opens normally. Security tools can flag this kind of anomaly.
 
 ## Features
+- Hide a file inside another file (concatenation).
+- Detect and extract embedded files by signature scanning.
+- Supports multiple file types for extraction (below).
 
-- Hide files within other files.
-- Extract hidden files from a given file.
-- Supports multiple file types.
+## Supported file types for extraction
+| Type | Start marker | End marker |
+|---|---|---|
+| PDF | `%PDF` | `%%EOF` |
+| HTML | `<html` | `</html>` |
+| JPG / JPEG | `FF D8 FF` | `FF D9` |
+| PNG | `89 50 4E 47 0D 0A 1A 0A` | `IEND` chunk (`49 45 4E 44 AE 42 60 82`) |
+| GIF | `GIF8` | `3B` |
+| SVG | `<svg` | `</svg>` |
+| ZIP | `PK` local header | `PK` end record |
 
-## Supported File Types for Extraction
-The tool supports the following file types for extraction:
+Unrecognized formats are saved with a `.bin` extension.
 
-- PDF (`%PDF ... %%EOF`)
-- HTML (`<html ... </html>`)
-- JPG / JPEG (`FF D8 FF ... FF D9`)
-- PNG (`‰PNG ... IEND®B`‚`)
-- GIF (`GIF8 ... ;`)
-- SVG (`<svg ... </svg>`)
-- ZIP (`PK... ... PK...`)
+## How it works
 
-If the file format is not supported, the extracted file will be saved with a `.bin` extension.
+### Hiding a file
+The tool reads the cover file and the file to hide, then concatenates the two byte arrays into one output file.
 
-## How does it work?
+<img width="540" alt="Hiding diagram" src="https://github.com/user-attachments/assets/fff6f9a2-4ee8-48e0-a142-d9a7ad1e1e10" />
 
-### Hiding a File
-The application reads the contents of both the cover file and the file to hide.
-It then concatenates the byte arrays of these two files to create a single combined file.
+### Extracting hidden files
+The tool scans the combined file for known signatures (start/end markers) to locate embedded files.
 
-<img width="540" alt="Image" src="https://github.com/user-attachments/assets/fff6f9a2-4ee8-48e0-a142-d9a7ad1e1e10" />
-
-### Extracting Hidden Files
-The application scans the combined file for known file signatures (markers) within the byte array. These markers help identify the start and end of the hidden files.
-
-<img width="540" alt="Image" src="https://github.com/user-attachments/assets/878e17b5-beef-4556-98e5-a6a90f0d1a66" />
+<img width="540" alt="Extraction diagram" src="https://github.com/user-attachments/assets/878e17b5-beef-4556-98e5-a6a90f0d1a66" />
 
 ## Usage
-The executable file is `SteganographyTool.exe`.
+Run `SteganographyTool.exe`.
 
 ### Hiding a File
 
@@ -53,3 +61,6 @@ The executable file is `SteganographyTool.exe`.
 4. The application will display a list of detected hidden files.
 5. Double-click on a file in the list to save it to your desired location.
 6. Alternatively, click the "Download All" button to save all detected hidden files to a selected folder.
+
+## License
+MIT License. See [LICENSE](./LICENSE).
