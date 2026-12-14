@@ -42,8 +42,21 @@ The tool scans the combined file for known signatures (start/end markers) to loc
 
 <img width="540" alt="Extraction diagram" src="https://github.com/user-attachments/assets/878e17b5-beef-4556-98e5-a6a90f0d1a66" />
 
+## Download
+Get `SteganographyTool-v1.0.0-win-x64.zip` from the [Releases](../../releases) page, unzip it, and run `SteganographyTool.exe`.
+
+- Windows 10/11 (x64). No .NET installation is required (self-contained build).
+- The executable is not code-signed, so Windows SmartScreen may show a warning on first launch.
+- A `SHA256SUMS.txt` file is attached to each release for verifying the download.
+
+## Build from source
+Requires the .NET 8 SDK on Windows.
+
+```
+dotnet publish SteganographyTool/SteganographyTool.vbproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=none
+```
+
 ## Usage
-Run `SteganographyTool.exe`.
 
 ### Hiding a File
 
