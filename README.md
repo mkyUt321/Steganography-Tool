@@ -35,12 +35,12 @@ Unrecognized formats are saved with a `.bin` extension.
 ### Hiding a file
 The tool reads the cover file and the file to hide, then concatenates the two byte arrays into one output file.
 
-<img width="540" alt="Hiding diagram" src="https://github.com/user-attachments/assets/fff6f9a2-4ee8-48e0-a142-d9a7ad1e1e10" />
+<img width="540" alt="Hiding diagram" src="images/create.png" />
 
 ### Extracting hidden files
 The tool scans the combined file for known signatures (start/end markers) to locate embedded files.
 
-<img width="540" alt="Extraction diagram" src="https://github.com/user-attachments/assets/878e17b5-beef-4556-98e5-a6a90f0d1a66" />
+<img width="540" alt="Extraction diagram" src="images/extract.png" />
 
 ## Download
 Get `SteganographyTool-v1.0.0-win-x64.zip` from the [Releases](../../releases) page, unzip it, and run `SteganographyTool.exe`.
