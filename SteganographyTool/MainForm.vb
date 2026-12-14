@@ -28,7 +28,7 @@ Public Class MainForm
         Me.Controls.Add(ExtractButton)
 
         ' Info Label
-        InfoLabel.Text = "This software allows you to create and extract files with steganography."
+        InfoLabel.Text = "This application allows you to create and extract files with steganography."
         InfoLabel.Size = New Size(600, 30)
         InfoLabel.Location = New Point(10, 10)
         Me.Controls.Add(InfoLabel)

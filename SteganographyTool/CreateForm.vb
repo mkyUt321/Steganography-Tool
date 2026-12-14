@@ -97,4 +97,8 @@ Public Class CreateForm
     Private Sub txtCoverFile_TextChanged(sender As Object, e As EventArgs) Handles txtCoverFile.TextChanged
 
     End Sub
+
+    Private Sub txtFile2Hide_TextChanged(sender As Object, e As EventArgs) Handles txtFile2Hide.TextChanged
+
+    End Sub
 End Class
